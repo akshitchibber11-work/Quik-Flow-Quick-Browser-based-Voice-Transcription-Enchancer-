@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quik.Flow — Browser Voice Transcription & Cleanup</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Quik.Flow</h1>
+          <p class="subtitle">Local-first English & Hinglish voice cleanup • Zero backend</p>
+        </div>
+        <div class="badges">
+          <span id="isoBadge" class="badge">COI: checking</span>
+          <span id="engineBadge" class="badge">Engine: Speech API</span>
+        </div>
+      </header>
+
+      <quik-flow-widget id="qfWidget"></quik-flow-widget>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Output Block</h2>
+          <div class="actions">
+            <button id="toggleRawBtn" type="button" class="btn ghost">Show Raw</button>
+            <button id="undoCleanBtn" type="button" class="btn ghost">Undo Cleanup</button>
+            <button id="copyBtn" type="button" class="btn primary">Copy</button>
+          </div>
+        </div>
+        <pre id="outputBlock" class="code-block" contenteditable="true" spellcheck="false"></pre>
+        <div id="diffMeta" class="diff-meta"></div>
+      </section>
+
+      <section class="grid-2">
+        <div class="panel">
+          <h3>Custom Vocabulary (Pass B — Context Bias)</h3>
+          <p class="hint">Comma- or newline-separated terms (Hinglish, brand names, code terms).</p>
+          <textarea id="vocabInput" rows="4" placeholder="Quik.Flow, Tarqroom, WebGPU, bhai, scene, shaders"></textarea>
+        </div>
+        <div class="panel">
+          <h3>Optional Cleanup Hook (Pass C)</h3>
+          <p class="hint">Optional local LLM/endpoint (e.g. Ollama/endpoint) constrained to cleanup only.</p>
+          <input id="hookUrlInput" type="url" placeholder="https://localhost:11434/api/generate (optional)" />
+          <label class="check-row">
+            <input id="hookEnabledInput" type="checkbox" />
+            <span>Enable external cleanup hook</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
