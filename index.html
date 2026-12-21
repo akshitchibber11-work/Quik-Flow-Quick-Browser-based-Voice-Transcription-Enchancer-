@@ -3,50 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quik.Flow — Browser Voice Transcription & Cleanup</title>
+    <title>Quik Flow — Orange/Black Voice Cleanup Engine</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <div>
-          <h1>Quik.Flow</h1>
-          <p class="subtitle">Local-first English & Hinglish voice cleanup • Zero backend</p>
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">QF</span>
+          <div>
+            <div class="brand-name">Quik Flow</div>
+            <div class="brand-sub">Standalone Browser Voice Engine • Zero Backend</div>
+          </div>
         </div>
         <div class="badges">
           <span id="isoBadge" class="badge">COI: checking</span>
-          <span id="engineBadge" class="badge">Engine: Speech API</span>
+          <span id="engineBadge" class="badge badge-orange">Engine: QuikFlow-DSP</span>
         </div>
       </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BUILT FOR FAST DAILY DICTATION</p>
+          <h1>Speak messy English or Hinglish. <span class="orange">Copy clean text.</span></h1>
+          <p class="hero-desc">
+            Quik Flow conditions 16 kHz mic audio with a 320 ms pre-roll buffer and energy VAD,
+            streams live interim text, and runs deterministic + custom-vocabulary cleanup locally
+            so your raw thoughts never wait on a server.
+          </p>
+          <div class="hero-meta">
+            <span>Shortcut: <strong>Alt + M</strong> (Mic)</span>
+            <span>•</span>
+            <span><strong>Ctrl/Cmd + Shift + C</strong> (Copy)</span>
+            <span>•</span>
+            <span>Raw diff & undo always preserved</span>
+          </div>
+        </div>
+        <div class="hero-meter">
+          <div class="meter-label">LIVE INPUT ENERGY</div>
+          <div class="meter-track"><div id="levelBar" class="meter-fill"></div></div>
+          <div id="vadState" class="vad-state">STANDBY</div>
+        </div>
+      </section>
 
       <quik-flow-widget id="qfWidget"></quik-flow-widget>
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Output Block</h2>
+          <div>
+            <h2>Output Block</h2>
+            <p id="diffMeta" class="hint">Ready. Click Start Mic or type/paste directly to test cleanup.</p>
+          </div>
           <div class="actions">
+            <button id="cleanNowBtn" type="button" class="btn ghost">Clean Current</button>
             <button id="toggleRawBtn" type="button" class="btn ghost">Show Raw</button>
             <button id="undoCleanBtn" type="button" class="btn ghost">Undo Cleanup</button>
             <button id="copyBtn" type="button" class="btn primary">Copy</button>
           </div>
         </div>
-        <pre id="outputBlock" class="code-block" contenteditable="true" spellcheck="false"></pre>
-        <div id="diffMeta" class="diff-meta"></div>
+        <pre id="outputBlock" class="code-block" contenteditable="true" spellcheck="false" data-placeholder="Your cleaned copy-pasteable text appears here..."></pre>
       </section>
 
       <section class="grid-2">
         <div class="panel">
-          <h3>Custom Vocabulary (Pass B — Context Bias)</h3>
+          <h3>Custom Vocabulary (Pass B — Phonetic Bias)</h3>
           <p class="hint">Comma- or newline-separated terms (Hinglish, brand names, code terms).</p>
-          <textarea id="vocabInput" rows="4" placeholder="Quik.Flow, Tarqroom, WebGPU, bhai, scene, shaders"></textarea>
+          <textarea id="vocabInput" rows="4">Quik Flow, Tarqroom, WebGPU, bhai, scene, shaders, Blender, Vite</textarea>
         </div>
         <div class="panel">
           <h3>Optional Cleanup Hook (Pass C)</h3>
-          <p class="hint">Optional local LLM/endpoint (e.g. Ollama/endpoint) constrained to cleanup only.</p>
-          <input id="hookUrlInput" type="url" placeholder="https://localhost:11434/api/generate (optional)" />
+          <p class="hint">Optional local endpoint constrained strictly to grammar/punctuation cleanup.</p>
+          <input id="hookUrlInput" type="url" placeholder="http://localhost:11434/api/generate (optional)" />
           <label class="check-row">
             <input id="hookEnabledInput" type="checkbox" />
-            <span>Enable external cleanup hook</span>
+            <span>Enable local cleanup hook</span>
           </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Recent Captures</h3>
+          <button id="clearHistoryBtn" type="button" class="btn ghost">Clear</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="hint">No captures yet this session.</div>
         </div>
       </section>
     </main>
